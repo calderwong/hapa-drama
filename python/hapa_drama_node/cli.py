@@ -157,6 +157,8 @@ def build_synthesize_command(args: argparse.Namespace) -> dict[str, Any]:
     tts_engine = str(getattr(args, "tts_engine", "") or "").strip()
     if tts_engine:
         payload["tts_engine"] = tts_engine
+    if getattr(args, "zonos3", None):
+        payload["zonos3"] = json.loads(args.zonos3)
     voice_clip_path = str(getattr(args, "voice_clip_path", "") or "").strip()
     if voice_clip_path:
         payload["voice_clip_path"] = voice_clip_path
@@ -373,7 +375,8 @@ def build_parser() -> argparse.ArgumentParser:
     syn.add_argument("--voice-id")
     syn.add_argument("--voice-profile-id")
     syn.add_argument("--voice-clip-path", help="Reference clip path for engines that support cloning")
-    syn.add_argument("--tts-engine", choices=["chatterbox", "dramabox", "dramabox-mlx", "dramabox-cuda", "mlx-audio", "macos-speech"], help="Force a specific synthesis backend")
+    syn.add_argument("--tts-engine", choices=["chatterbox", "dramabox", "dramabox-mlx", "dramabox-cuda", "mlx-audio", "macos-speech", "zonos3-mini"], help="Force a specific synthesis backend")
+    syn.add_argument("--zonos3", help="JSON native Zonos controls, language and seed")
     syn.add_argument("--chatterbox-model", choices=["standard", "turbo"], help="Use a Chatterbox model variant when --tts-engine=chatterbox")
     syn.add_argument("--macos-voice", help="Use a named macOS `say` voice when the macOS speech backend is selected")
     syn.add_argument("--requester-node")

@@ -33,6 +33,7 @@ from .flow_voiceovers import (
 from .persistence import DramaStore
 from .provenance import file_sha256
 from .router import DramaRouter
+from .engines.zonos3_adapter import Zonos3Engine
 
 
 class CommandRequest(BaseModel):
@@ -563,6 +564,7 @@ def capabilities(request: Request) -> dict[str, Any]:
     dramabox_ready = DramaBoxEngine.readiness(settings.dramabox_python, settings.dramabox_root, allow_cpu=settings.dramabox_allow_cpu)
     chatterbox_ready = ChatterboxEngine.is_available(settings.chatterbox_python, settings.chatterbox_root)
     return {
+        "additional_voice_options": {"zonos3-mini": Zonos3Engine().readiness(), "haru4b": {"mode":"full-duplex-speech-to-speech", "tts":False, "service":"hapa-drama-haru", "port":8769, "cli":"python -m hapa_drama_node.haru_service --help", "ui":"Avatar Builder / Voice & Scripts", "readiness":"probe configured service /health; not inferred from registration"}},
         "api_version": settings.api_version,
         "time": utc_now_iso(),
         "service": settings.service_name,

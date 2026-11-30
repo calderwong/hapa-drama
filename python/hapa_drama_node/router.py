@@ -14,6 +14,7 @@ from .engines.macos_speech_adapter import MacOSSpeechEngine
 from .engines.mlx_audio_adapter import DramaBoxMLXEngine, MLXAudioEngine
 from .engines.piper_adapter import PiperEngine
 from .engines.stub_adapter import StubDramaEngine
+from .engines.zonos3_adapter import Zonos3Engine
 from .models import DramaCommand
 from .persistence import DramaStore
 from .provenance import file_sha256, stable_json_hash
@@ -69,6 +70,10 @@ class DramaRouter:
             or payload.get("backend")
             or ""
         ).strip().lower().replace("_", "-")
+        if requested_engine in {"zonos3", "zonos3-mini"}:
+            return Zonos3Engine()
+        if requested_engine in {"haru", "haru4b"}:
+            raise ValueError("Haru is a full-duplex conversation model. Use the Haru realtime service, not scripted synthesis.")
         if requested_engine in {"chatterbox", "chatterbox-tts"}:
             if not self.settings.enable_chatterbox:
                 raise RuntimeError("Chatterbox engine was requested but HAPA_DRAMA_ENABLE_CHATTERBOX is not enabled")
