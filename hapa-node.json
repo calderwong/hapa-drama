@@ -1,0 +1,50 @@
+{
+  "node_type": "hapa-drama",
+  "canonical_id": "hapa-drama",
+  "aliases": [
+    ".hapaDrama",
+    "Hapa Drama"
+  ],
+  "display_name": "Hapa Drama",
+  "owner": "Hapa",
+  "implementation_root": "${HAPA_NODE_ROOT}",
+  "use_case": "Mac-first loopback voice synthesis with CLI, API, web/Electron UI, and SwiftUI shell.",
+  "auth_type": "loopback_bearer",
+  "cli": {
+    "command": "hapa-drama",
+    "commands": "see docs/COMMAND_SCHEMA.md"
+  },
+  "ui": {
+    "web": "web/index.html",
+    "desktop": "Electron wrapper"
+  },
+  "parity": {
+    "api": true,
+    "cli": true,
+    "ui": true,
+    "scope": "Source contracts exist. The Haru service tests cover isolated behavior. Live synthesis and complete runtime parity remain unverified."
+  },
+  "docs": {
+    "readme": "README.md",
+    "api": "docs/API.md",
+    "parity": "docs/FEATURE_PARITY.md",
+    "interfaces": "docs/COMMAND_SCHEMA.md"
+  },
+  "additional_voice_options": [
+    {
+      "id": "haru4b",
+      "mode": "full-duplex-speech-to-speech",
+      "owner": "hapa-drama-haru",
+      "ui_owner": "hapa-avatar-builder",
+      "port": 8769,
+      "documentation": "docs/VOICE_EXPANSION.md",
+      "requires_explicit_local_configuration": true
+    },
+    {
+      "id": "zonos3-mini",
+      "mode": "reference-cloned-tts",
+      "runtime_owner": "Zyphra/ZONOS3-Mini",
+      "requires_explicit_local_configuration": true
+    }
+  ]
+}

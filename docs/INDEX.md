@@ -11,6 +11,7 @@ promoted copy. Preserve its declared prototype/scaffold boundaries.
 - [Desktop protocol](DESKTOP_ELECTRON.md)
 - [Testing protocol](TESTING_PROTOCOL.md)
 - [Voice cultivation](CULTIVATOR_VOICES.md)
+- [Haru and Zonos prototype setup](VOICE_EXPANSION.md)
 - [Cymatica integration](CYMATICA_INTEGRATION.md)
 - [Connectivity](HAPA_CONNECTIVITY.md)
 

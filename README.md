@@ -269,3 +269,8 @@ The SwiftUI skeleton is intentionally thin; parity-critical behavior lives in th
 ## Source documentation
 
 See the [documentation index](docs/INDEX.md) for interfaces and upstream compatibility notes.
+
+## Optional Haru and Zonos integrations
+
+See the [voice expansion guide](docs/VOICE_EXPANSION.md) for local Haru
+conversation and Zonos synthesis setup, upstream attribution, and requirements.
