@@ -265,3 +265,7 @@ The SwiftUI skeleton is intentionally thin; parity-critical behavior lives in th
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+## Source documentation
+
+See the [documentation index](docs/INDEX.md) for interfaces and upstream compatibility notes.

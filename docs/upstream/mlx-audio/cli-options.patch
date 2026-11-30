@@ -1,0 +1,23 @@
+diff --git a/mlx_audio/tts/generate.py b/mlx_audio/tts/generate.py
+index 205eb24..028df6e 100644
+--- a/mlx_audio/tts/generate.py
++++ b/mlx_audio/tts/generate.py
+@@ -542,6 +542,18 @@ def parse_args():
+         default=None,
+         help="Optional model-specific CFG rescale value.",
+     )
++    parser.add_argument(
++        "--seed",
++        type=int,
++        default=None,
++        help="Optional model-specific random seed.",
++    )
++    parser.add_argument(
++        "--text_encoder_model",
++        type=str,
++        default=None,
++        help="Optional model-specific text encoder checkpoint.",
++    )
+     parser.add_argument(
+         "--gender", type=str, default="male", help="Gender of the voice [male, female]"
+     )
