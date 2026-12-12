@@ -1,0 +1,5 @@
+{
+  "id": "hapa-drama",
+  "name": "Hapa Drama",
+  "intention": "Mac-first loopback voice synthesis with CLI, API, web/Electron UI, and SwiftUI shell."
+}
